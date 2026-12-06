@@ -1,12 +1,18 @@
 # Servidor do Templo Perdido (Render)
 
-Servidor WebSocket em Node.js. Suba estes 4 arquivos (`servidor.js`, `package.json`, `render.yaml`, `README.md`)
-em um repositorio do GitHub e crie um **Web Service** na Render apontando para ele
-(Build: `npm install`, Start: `npm start`).
+Servidor WebSocket em Node.js para o protocolo de salas v2. Na Render, mantenha a raiz do repositório como **Root Directory**; use Build `npm install` e Start `npm start`.
 
-No jogo: Jogar > Modo Online > escolha o personagem > digite o endereco da Render
-(ex.: `templo-perdido-servidor.onrender.com`) e o codigo da sala.
+## Fluxo online no jogo
 
-- O primeiro jogador da sala define quantos jogadores (2, 3 ou 4). A partida comeca quando a sala enche.
-- Personagens nao podem repetir na mesma sala. Salas diferentes = codigos diferentes.
-- Plano gratuito: o servico dorme apos ~15 min sem uso; o primeiro acesso pode demorar cerca de 1 minuto.
+1. No primeiro dispositivo: **Jogar → Modo Online → Criar sala**. Escolha um código e a capacidade de 2, 3 ou 4 jogadores.
+2. Nos demais dispositivos: **Jogar → Modo Online → Entrar na sala** e informe o mesmo código.
+3. Quando todos os lugares estiverem ocupados, o anfitrião toca em **Iniciar partida**.
+4. Cada jogador escolhe um personagem diferente; depois disso, a partida começa.
+
+O endereço do jogo deve apontar para o domínio deste serviço. Esta versão é necessária para o cliente que cria a sala antes da escolha de personagem; servidores antigos exigem um personagem na entrada e respondem `Personagem inválido.`.
+
+## Verificação do deploy
+
+Abra a URL principal do serviço. Esta versão responde `Templo Perdido - servidor online ativo (protocolo de salas v2)`. Se a resposta for diferente, publique a branch que contém o servidor v2.
+
+No plano gratuito, o serviço pode dormir por inatividade; a primeira conexão após esse período pode demorar enquanto ele reinicia.
